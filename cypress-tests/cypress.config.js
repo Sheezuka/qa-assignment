@@ -1,0 +1,23 @@
+const { defineConfig } = require('cypress');
+
+module.exports = defineConfig({
+  reporter: 'cypress-mochawesome-reporter',
+  reporterOptions: {
+    reportDir: 'cypress/reports',
+    reportPageTitle: 'SauceDemo Test Report',
+    charts: true,
+    embeddedScreenshots: true,
+    inlineAssets: true,
+  },
+  e2e: {
+    baseUrl: 'https://www.saucedemo.com',
+    viewportWidth: 1366,
+    viewportHeight: 768,
+    defaultCommandTimeout: 8000,
+    retries: { runMode: 1, openMode: 0 },
+    setupNodeEvents(on, config) {
+      require('cypress-mochawesome-reporter/plugin')(on);
+      return config;
+    },
+  },
+});

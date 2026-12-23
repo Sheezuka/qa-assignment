@@ -1,0 +1,14 @@
+{
+  "name": "saucedemo-cypress",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "cy:open": "cypress open",
+    "test": "cypress run",
+    "test:chrome": "cypress run --browser chrome"
+  },
+  "devDependencies": {
+    "cypress": "^16.6.0",
+    "cypress-mochawesome-reporter": "^5.0.0"
+  }
+}
